@@ -1,0 +1,456 @@
+/* Página de Mascotas — sigue el estilo visual de categorías/clientes. */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleGroup h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-weight: 700;
+  border-radius: var(--r);
+  box-shadow: 0 4px 12px rgba(42,157,143,0.3);
+}
+
+/* ── Filtros: buscador + especie ── */
+.filtersRow {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.searchBox {
+  position: relative;
+  flex: 1;
+  border-radius: var(--r);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.searchBox input {
+  padding-left: 2.75rem;
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.especieFilter {
+  width: 220px;
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .filtersRow { flex-direction: column; }
+  .especieFilter { width: 100%; }
+}
+
+/* ── Tabla ── */
+.tableWrapper {
+  border-radius: var(--r-lg);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 1rem;
+  background: rgba(42,157,143,0.05);
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.petName {
+  font-weight: 600;
+}
+
+.subText {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Miniatura de foto o placeholder con huella */
+.thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.thumbPlaceholder {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+
+/* Badges Sí/No de esterilizado */
+.badgeYes,
+.badgeNo {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.badgeYes {
+  background: rgba(46,160,90,0.14);
+  color: #2ea05a;
+}
+
+.badgeNo {
+  background: rgba(158,140,110,0.16);
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.editBtn, .deleteBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--ease);
+}
+
+.editBtn {
+  color: var(--gold);
+  background: rgba(42,157,143,0.1);
+}
+
+.editBtn:hover {
+  background: var(--gold);
+  color: #0f0d0b;
+}
+
+.deleteBtn {
+  color: var(--danger);
+  background: rgba(231,76,60,0.1);
+}
+
+.deleteBtn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ── Modal ── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 640px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+}
+
+.modalHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modalHeader h3 {
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.modalBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-y: auto;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 560px) {
+  .formRow { grid-template-columns: 1fr; }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Selector de cliente con búsqueda */
+.clienteSelect {
+  position: relative;
+}
+
+.clienteList {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  z-index: 20;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.clienteItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 1rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.clienteItem:last-child {
+  border-bottom: none;
+}
+
+.clienteItem:hover {
+  background: rgba(42,157,143,0.12);
+}
+
+.clienteEmpty {
+  padding: 0.75rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.selectedHint {
+  font-size: 0.78rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 1.7rem;
+}
+
+.checkboxRow input {
+  width: auto;
+}
+
+.checkboxRow label {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Foto: preview + botón de subida */
+.photoRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.photoPreview {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r);
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.photoPlaceholder {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--border);
+}
+
+.photoBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--r);
+  background: rgba(42,157,143,0.1);
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.photoBtn:hover {
+  background: var(--gold);
+  color: #0f0d0b;
+}
+
+.photoHint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.modalFooter {
+  padding: 1.5rem;
+  background: var(--surface-2);
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.cancelBtn {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--r);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.saveBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-weight: 700;
+  border-radius: var(--r);
+}
+
+.saveBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ── Alta rápida de raza desde el modal ── */
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.linkBtn {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.1rem 0.3rem;
+  border-radius: var(--r-sm);
+}
+.linkBtn:hover { background: rgba(42, 157, 143, 0.12); }
+
+.nuevaRazaRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.nuevaRazaRow input { flex: 1; }
+
+.nuevaRazaBtn {
+  padding: 0.55rem 0.9rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-radius: var(--r);
+  white-space: nowrap;
+}
+.nuevaRazaBtn:disabled { opacity: 0.5; cursor: not-allowed; }

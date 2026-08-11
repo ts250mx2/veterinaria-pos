@@ -1,0 +1,761 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.titleGroup h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Indicador "Citas de hoy" con contador */
+.todayPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: var(--ease);
+}
+
+.todayPill:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+.todayCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-weight: 700;
+  border-radius: var(--r);
+  box-shadow: 0 4px 12px rgba(42,157,143,0.3);
+}
+
+.calendarWrap {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendarHeader {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(42,157,143,0.05);
+  border-bottom: 1px solid var(--border);
+}
+
+.monthName {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.navBtns {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navBtns button {
+  color: var(--text-muted);
+  transition: var(--ease);
+}
+
+.navBtns button:hover {
+  color: var(--gold);
+}
+
+.todayBtn {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.weekDays div {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--border);
+  gap: 1px;
+}
+
+.loadingCell {
+  grid-column: 1 / -1;
+  padding: 3rem;
+  text-align: center;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.dayCell, .dayCellEmpty {
+  min-height: 120px;
+  background: var(--surface);
+  padding: 0.5rem;
+}
+
+.dayCell {
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.dayCell:hover {
+  background: var(--surface-2);
+}
+
+.today {
+  background: rgba(42,157,143,0.05);
+}
+
+.today .dayNumber {
+  background: var(--gold);
+  color: #0f0d0b;
+}
+
+.dayNumber {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+}
+
+.dayCitas {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.citaBadge {
+  font-size: 0.65rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 2px solid var(--gold);
+  font-weight: 600;
+}
+
+/* ── Colores por estado de cita ──
+   1 Programada azul · 2 Confirmada teal · 3 Completada verde
+   4 Cancelada rojo · 5 Reprogramada ámbar */
+.estadoCita1 {
+  background: rgba(59,130,246,0.15);
+  color: #3b82f6;
+  border-left-color: #3b82f6;
+}
+
+.estadoCita2 {
+  background: rgba(20,184,166,0.15);
+  color: #14b8a6;
+  border-left-color: #14b8a6;
+}
+
+.estadoCita3 {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+  border-left-color: #22c55e;
+}
+
+.estadoCita4 {
+  background: rgba(239,68,68,0.15);
+  color: #ef4444;
+  border-left-color: #ef4444;
+}
+
+.estadoCita5 {
+  background: rgba(245,158,11,0.15);
+  color: #f59e0b;
+  border-left-color: #f59e0b;
+}
+
+.citaBadge.estadoCita4 {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+/* ── Colores por estado de pago ──
+   1 Pendiente ámbar · 2 Pagado verde · 3 Parcial azul · 4 Cancelado gris */
+.estadoPago1 {
+  background: rgba(245,158,11,0.15);
+  color: #f59e0b;
+}
+
+.estadoPago2 {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+}
+
+.estadoPago3 {
+  background: rgba(59,130,246,0.15);
+  color: #3b82f6;
+}
+
+.estadoPago4 {
+  background: rgba(148,163,184,0.18);
+  color: #94a3b8;
+}
+
+/* Badges tipo pastilla (vista de día y modal) */
+.estadoBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-left: none;
+  white-space: nowrap;
+}
+
+/* Vista de día (calendario de horas) */
+.dayModal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.dayModalActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dayNewBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--r);
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: var(--ease);
+}
+
+.dayNewBtn:hover {
+  box-shadow: 0 4px 14px rgba(42,157,143,0.45);
+}
+
+.dayHours {
+  overflow-y: auto;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.hourRow {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  border-top: 1px solid var(--border);
+}
+
+.hourRow:first-child {
+  border-top: none;
+}
+
+.hourLabel {
+  padding: 0.6rem 0.5rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.hourSlot {
+  min-height: 52px;
+  padding: 0.45rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: var(--ease);
+  border-radius: var(--r-sm);
+}
+
+.hourSlot:hover {
+  background: rgba(42,157,143,0.06);
+}
+
+.hourEmpty {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: var(--ease);
+  align-self: flex-start;
+  margin-top: 0.35rem;
+}
+
+.hourSlot:hover .hourEmpty {
+  opacity: 1;
+  color: var(--gold-deep);
+}
+
+/* Tarjeta de cita en la vista de día */
+.dayCita {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface-2);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.dayCita:hover {
+  background: rgba(42,157,143,0.1);
+}
+
+/* Borde izquierdo según estado de la cita */
+.borde1 { border-left-color: #3b82f6; }
+.borde2 { border-left-color: #14b8a6; }
+.borde3 { border-left-color: #22c55e; }
+.borde4 { border-left-color: #ef4444; opacity: 0.75; }
+.borde5 { border-left-color: #f59e0b; }
+
+.dayCitaTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dayCitaTime {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.dayCitaBadges {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dayCitaName {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dayCitaEspecie {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.dayCitaDueno {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dayCitaMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.dayCitaMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dayCitaCosto {
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+
+/* Acciones rápidas por cita */
+.quickActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.qBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: var(--ease);
+}
+
+.qConfirmar {
+  background: rgba(20,184,166,0.12);
+  color: #14b8a6;
+}
+
+.qConfirmar:hover {
+  background: rgba(20,184,166,0.25);
+}
+
+.qCompletar {
+  background: rgba(34,197,94,0.12);
+  color: #22c55e;
+}
+
+.qCompletar:hover {
+  background: rgba(34,197,94,0.25);
+}
+
+.qReprogramar {
+  background: rgba(245,158,11,0.12);
+  color: #f59e0b;
+}
+
+.qReprogramar:hover {
+  background: rgba(245,158,11,0.25);
+}
+
+.qCancelar {
+  background: rgba(239,68,68,0.12);
+  color: #ef4444;
+}
+
+.qCancelar:hover {
+  background: rgba(239,68,68,0.25);
+}
+
+.qPagar {
+  background: transparent;
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.qPagar:hover {
+  background: rgba(34,197,94,0.15);
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.modalHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modalHeader h3 {
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.modalBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  overflow-y: auto;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.inputGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 540px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.searchWrap {
+  position: relative;
+}
+
+/* Mascota elegida: muestra a la mascota y su dueño (solo lectura) */
+.mascotaSeleccionada {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(42,157,143,0.1);
+  border: 1px solid var(--gold);
+  border-radius: var(--r);
+}
+
+.mascotaSeleccionada > button {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.mascotaInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mascotaNombre {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.mascotaDetalle {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.duenoInfo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 10;
+  box-shadow: var(--shadow-lg);
+}
+
+.option {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: var(--ease);
+  font-size: 0.9rem;
+}
+
+.option:hover {
+  background: rgba(42,157,143,0.05);
+  color: var(--gold);
+}
+
+.optionDetail {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.optionEmpty {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkboxRow input[type='checkbox'] {
+  width: auto;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.formError {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--r);
+  background: rgba(231,76,60,0.1);
+  border: 1px solid rgba(231,76,60,0.35);
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.modalFooter {
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.saveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-weight: 700;
+  border-radius: var(--r);
+  margin-left: auto;
+}
+
+.saveBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mini modal para pedir el método de pago al marcar pagada */
+.pagoModal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.pagoDetalle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.pagoDetalle strong {
+  color: var(--gold-deep);
+}

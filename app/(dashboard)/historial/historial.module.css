@@ -1,0 +1,578 @@
+/* Módulo Historial Clínico — sigue el tema dorado del dashboard */
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ─── Encabezado ─── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.titleGroup h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-weight: 700;
+  border-radius: var(--r);
+  box-shadow: 0 4px 12px rgba(42, 157, 143, 0.3);
+  white-space: nowrap;
+}
+
+.addBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ─── Buscador de mascotas ─── */
+.buscador {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.buscadorIcono {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.buscador input {
+  padding-left: 2.75rem;
+}
+
+.resultados {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  border-radius: var(--r);
+  overflow-y: auto;
+  max-height: 320px;
+  z-index: 50;
+}
+
+.resultadoItem {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.resultadoItem:last-child {
+  border-bottom: none;
+}
+
+.resultadoItem:hover {
+  background: rgba(42, 157, 143, 0.12);
+}
+
+.resultadoAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface-2);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+
+.resultadoAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resultadoDatos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resultadoDatos strong {
+  font-weight: 700;
+}
+
+.resultadoDatos small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.resultadoVacio {
+  padding: 0.9rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ─── Ficha de la mascota seleccionada ─── */
+.ficha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: var(--r-lg);
+  margin-bottom: 2rem;
+}
+
+.fichaFoto {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface-2);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+}
+
+.fichaFoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fichaInfo {
+  min-width: 0;
+}
+
+.fichaInfo h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.fichaDueno {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.fichaDatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dato span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.dato strong {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.quitarBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.quitarBtn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ─── Línea de tiempo de visitas ─── */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  opacity: 0.5;
+}
+
+.visita {
+  position: relative;
+  border-radius: var(--r-lg);
+  padding: 1.25rem 1.5rem;
+}
+
+.visitaMarcador {
+  position: absolute;
+  left: -24px;
+  top: 1.6rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-glow);
+}
+
+.visitaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.visitaHeader h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.visitaHeader h4::first-letter {
+  text-transform: uppercase;
+}
+
+.visitaMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.metaPeso {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--border);
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.editBtn,
+.deleteBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--ease);
+}
+
+.editBtn {
+  color: var(--gold);
+  background: rgba(42, 157, 143, 0.1);
+}
+
+.editBtn:hover {
+  background: var(--gold);
+  color: #0f0d0b;
+}
+
+.deleteBtn {
+  color: var(--danger);
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.deleteBtn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ─── Secciones de la visita ─── */
+.visitaCuerpo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.unaColumna {
+  grid-template-columns: 1fr;
+}
+
+.seccion {
+  background: rgba(42, 157, 143, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0.75rem 1rem;
+}
+
+.seccionTitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.seccion p {
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ─── Badge de próximo refuerzo ─── */
+.refuerzoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.refuerzoOk {
+  background: rgba(46, 204, 113, 0.12);
+  color: #27ae60;
+  border-color: rgba(46, 204, 113, 0.3);
+}
+
+.refuerzoProximo {
+  background: rgba(243, 156, 18, 0.14);
+  color: #e67e22;
+  border-color: rgba(243, 156, 18, 0.35);
+}
+
+.refuerzoVencido {
+  background: rgba(231, 76, 60, 0.14);
+  color: var(--danger);
+  border-color: rgba(231, 76, 60, 0.35);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ─── Estado vacío ─── */
+.vacio {
+  border-radius: var(--r-lg);
+  padding: 3.5rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vacio svg {
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.vacio h3 {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.vacio p {
+  max-width: 440px;
+  font-size: 0.92rem;
+}
+
+/* ─── Modal de visita ─── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 92vh;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modalHeader h3 {
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.modalHeader button {
+  color: var(--text-muted);
+}
+
+.modalHeader button:hover {
+  color: var(--danger);
+}
+
+.modalBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  overflow-y: auto;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.inputGroup textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.modalFooter {
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-2);
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.cancelBtn {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--r);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cancelBtn:hover {
+  color: var(--text);
+}
+
+.saveBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #0f0d0b;
+  font-weight: 700;
+  border-radius: var(--r);
+}
+
+.saveBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Responsivo ─── */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ficha {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fichaDatos {
+    gap: 1rem;
+  }
+
+  .visitaCuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
