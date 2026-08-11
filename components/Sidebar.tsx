@@ -24,7 +24,7 @@ const menuItems = [
   { name: 'Historial Clínico', icon: Stethoscope,  path: '/historial',     roles: [1, 3] },
   { name: 'Reportes',          icon: FileText,     path: '/reportes',      roles: [1] },
   { name: 'Caja / Cortes',     icon: TrendingUp,   path: '/cash',          roles: [1] },
-  { name: 'Movimientos',       icon: DollarSign,   path: '/movimientos',   roles: [1] },
+  { name: 'Movimientos y Gastos', icon: DollarSign, path: '/movimientos',  roles: [1] },
   { name: 'Catálogos',         icon: Layers,       path: '/catalogos',     roles: [1] },
   { name: 'Productos POS',     icon: Package,      path: '/servicios',     roles: [1] },
   { name: 'Categorías',        icon: Tags,         path: '/categorias',    roles: [1] },

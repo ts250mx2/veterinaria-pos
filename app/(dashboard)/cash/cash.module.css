@@ -259,3 +259,9 @@
   flex-direction: column;
   gap: 1.25rem;
 }
+
+/* Observaciones del gasto */
+.movForm textarea {
+  resize: vertical;
+  min-height: 72px;
+}

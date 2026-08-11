@@ -59,7 +59,8 @@ npm run build && npm run start   # producción (puerto 3036)
 | `/reportes` | 6 reportes con export CSV e impresión | Admin |
 | `/catalogos` | Veterinarios, especies y razas | Admin |
 | `/servicios` | Catálogo unificado de productos y servicios (imagen guardada en BD) | Admin |
-| `/cash`, `/movimientos`, `/categorias`, `/usuarios`, `/configuracion` | POS y administración (heredados de integra-estetica) | Admin |
+| `/movimientos` | Historial de movimientos (ventas, gastos, aperturas) con filtros de período, detalle de ticket y registro de gastos | Admin |
+| `/cash`, `/categorias`, `/usuarios`, `/configuracion` | POS y administración (heredados de integra-estetica; la caja registra gastos en lugar de entradas/salidas) | Admin |
 
 Roles (`tblPuestos`): 1 Administrador, 2 Recepción, 3 Veterinario. El menú
 lateral se filtra por rol; login clásico `admin`/`admin123` o multiproyecto

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import {
   Users, PawPrint, CalendarDays, TrendingUp, AlertTriangle,
   Syringe, Stethoscope, CalendarClock, Banknote, CalendarSearch,
+  Receipt, Wallet,
 } from 'lucide-react';
 import styles from './dashboard.module.css';
 
@@ -13,12 +14,17 @@ interface Kpis {
   totalMascotas: number;
   citasPeriodo: number;
   ingresosPeriodo: number;
+  gastosPeriodo: number;
+  balancePeriodo: number;
   pendientesPago: number;
   proximosRefuerzos: number;
   citasHoy: number;
 }
 
 interface CitaDia { fecha: string; total: number; }
+interface VentaDia { fecha: string; total: number; }
+interface GastoDia { fecha: string; total: number; }
+interface VentaCategoria { Categoria: string; total: number; }
 interface EstadoCita { IdEstadoCita: number; EstadoCita: string; total: number; }
 interface IngresoServicio { Servicio: string; total: number; }
 interface Refuerzo {
@@ -32,6 +38,9 @@ interface Refuerzo {
 interface DatosDashboard {
   kpis: Kpis;
   citasPorDia: CitaDia[];
+  ventasPorDia: VentaDia[];
+  gastosPorDia: GastoDia[];
+  ventasPorCategoria: VentaCategoria[];
   estadosCita: EstadoCita[];
   ingresosPorServicio: IngresoServicio[];
   topRefuerzos: Refuerzo[];
@@ -67,8 +76,22 @@ const COLORES_BARRAS = [
   '#a78bfa', '#fb923c', '#60a5fa', '#f472b6', '#34d399',
 ];
 
+// Paleta del treemap de ventas por categoría (teal y variaciones del tema).
+const COLORES_TREEMAP = ['#2a9d8f', '#1f7a70', '#6fc7ba', '#8ab17d', '#e9c46a', '#f4a261', '#e76f51'];
+const COLOR_SIN_CATEGORIA = '#7f8c8d';
+/** Rellenos claros del treemap que necesitan texto oscuro para contraste. */
+const RELLENOS_CLAROS = new Set(['#6fc7ba', '#8ab17d', '#e9c46a', '#f4a261']);
+
+// Lienzo del treemap y umbrales para dibujar la etiqueta dentro del rectángulo.
+const TREEMAP_W = 600;
+const TREEMAP_H = 280;
+const MIN_ANCHO_ETIQUETA = 84;
+const MIN_ALTO_ETIQUETA = 40;
+const ANCHO_APROX_CARACTER = 7.5;
+
 const KPIS_VACIOS: Kpis = {
   totalClientes: 0, totalMascotas: 0, citasPeriodo: 0, ingresosPeriodo: 0,
+  gastosPeriodo: 0, balancePeriodo: 0,
   pendientesPago: 0, proximosRefuerzos: 0, citasHoy: 0,
 };
 
@@ -79,6 +102,12 @@ const DIAS_BADGE_AMBAR = 15;
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 const fmt = (n: number) =>
   new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2 }).format(n || 0);
+
+/** Moneda compacta para etiquetas de eje ($1.2 k) sin saturar el espacio. */
+const fmtCompacto = (n: number) =>
+  new Intl.NumberFormat('es-MX', {
+    style: 'currency', currency: 'MXN', notation: 'compact', maximumFractionDigits: 1,
+  }).format(n || 0);
 
 const fmtFecha = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -115,6 +144,25 @@ function rangoDePreset(preset: Preset): RangoFechas {
   return { desde: aFechaLocal(primerDia), hasta: aFechaLocal(ultimoDia) };
 }
 
+/**
+ * Etiquetado del eje X compartido por las gráficas diarias: número de día si el
+ * rango es corto y no cruza de mes; dd/mm en caso contrario. `paso` espacia las
+ * etiquetas para que no se encimen (~10-12 máx). Requiere data no vacía.
+ */
+function ejeXFechas(data: { fecha: string }[]): { paso: number; etiqueta: (fecha: string) => string } {
+  const cruzaMes = data[0].fecha.slice(0, 7) !== data[data.length - 1].fecha.slice(0, 7);
+  const esRangoCorto = data.length <= DIAS_RANGO_CORTO;
+  const paso = esRangoCorto
+    ? (data.length > PUNTOS_SIN_ALTERNAR ? 2 : 1)
+    : Math.ceil(data.length / MAX_ETIQUETAS_EJE);
+  const etiqueta = (fecha: string): string => {
+    const [, mesTexto, diaTexto] = fecha.split('-');
+    if (esRangoCorto && !cruzaMes) return String(Number(diaTexto));
+    return `${diaTexto}/${mesTexto}`;
+  };
+  return { paso, etiqueta };
+}
+
 // ─── Gráfica de línea: citas por día del período ─────────────────────────────
 function LineaCitasPorDia({ data }: { data: CitaDia[] }) {
   const maxTotal = Math.max(...data.map(d => d.total), 0);
@@ -142,19 +190,7 @@ function LineaCitasPorDia({ data }: { data: CitaDia[] }) {
 
   const yTicks = [0, 1, 2, 3, 4].map(n => ({ v: n * paso, y: toY(n * paso) }));
 
-  // Etiquetas del eje X: número de día si el rango es corto y no cruza de mes;
-  // dd/mm en caso contrario. Se espacían para que no se encimen (~10-12 máx).
-  const cruzaMes = data[0].fecha.slice(0, 7) !== data[data.length - 1].fecha.slice(0, 7);
-  const esRangoCorto = data.length <= DIAS_RANGO_CORTO;
-  const pasoEtiquetas = esRangoCorto
-    ? (data.length > PUNTOS_SIN_ALTERNAR ? 2 : 1)
-    : Math.ceil(data.length / MAX_ETIQUETAS_EJE);
-
-  const etiquetaEje = (fecha: string): string => {
-    const [, mesTexto, diaTexto] = fecha.split('-');
-    if (esRangoCorto && !cruzaMes) return String(Number(diaTexto));
-    return `${diaTexto}/${mesTexto}`;
-  };
+  const { paso: pasoEtiquetas, etiqueta: etiquetaEje } = ejeXFechas(data);
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} preserveAspectRatio="none">
@@ -192,6 +228,250 @@ function LineaCitasPorDia({ data }: { data: CitaDia[] }) {
           )}
         </g>
       ))}
+    </svg>
+  );
+}
+
+// ─── Gráfica de línea: ventas por día del período ────────────────────────────
+function LineaVentasPorDia({ data }: { data: VentaDia[] }) {
+  const maxTotal = Math.max(...data.map(d => d.total), 0);
+  if (data.length === 0 || maxTotal === 0) {
+    return <div className={styles.chartEmpty}>Sin ventas en el período seleccionado</div>;
+  }
+
+  const W = 780, H = 200, PAD = { t: 16, r: 20, b: 36, l: 58 };
+  const innerW = W - PAD.l - PAD.r;
+  const innerH = H - PAD.t - PAD.b;
+
+  // Eje Y monetario: 4 pasos limpios hacia arriba.
+  const paso = Math.max(1, Math.ceil(maxTotal / 4));
+  const yMax = paso * 4;
+
+  const toX = (i: number) => PAD.l + (i / Math.max(data.length - 1, 1)) * innerW;
+  const toY = (v: number) => PAD.t + innerH - (v / yMax) * innerH;
+
+  const points = data.map((d, i) => `${toX(i)},${toY(d.total)}`).join(' ');
+  const areaPoints = [
+    `${PAD.l},${PAD.t + innerH}`,
+    ...data.map((d, i) => `${toX(i)},${toY(d.total)}`),
+    `${toX(data.length - 1)},${PAD.t + innerH}`,
+  ].join(' ');
+
+  const yTicks = [0, 1, 2, 3, 4].map(n => ({ v: n * paso, y: toY(n * paso) }));
+  const { paso: pasoEtiquetas, etiqueta: etiquetaEje } = ejeXFechas(data);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ventasGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#2a9d8f" stopOpacity="0.3" />
+          <stop offset="100%" stopColor="#2a9d8f" stopOpacity="0.02" />
+        </linearGradient>
+      </defs>
+
+      {/* Rejilla Y */}
+      {yTicks.map(({ v, y }) => (
+        <g key={v}>
+          <line x1={PAD.l} y1={y} x2={W - PAD.r} y2={y} stroke="var(--border)" strokeWidth="1" />
+          <text x={PAD.l - 8} y={y + 4} textAnchor="end" fontSize="10" fill="var(--text-muted)">{fmtCompacto(v)}</text>
+        </g>
+      ))}
+
+      {/* Área */}
+      <polygon points={areaPoints} fill="url(#ventasGrad)" />
+
+      {/* Línea */}
+      <polyline points={points} fill="none" stroke="#2a9d8f" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+
+      {/* Puntos + etiquetas de fecha espaciadas para no saturar */}
+      {data.map((d, i) => (
+        <g key={d.fecha}>
+          <circle cx={toX(i)} cy={toY(d.total)} r="3.5" fill="#2a9d8f" stroke="var(--surface)" strokeWidth="2">
+            <title>{`${aFechaLegible(d.fecha)} — ${fmt(d.total)}`}</title>
+          </circle>
+          {i % pasoEtiquetas === 0 && (
+            <text x={toX(i)} y={PAD.t + innerH + 16} textAnchor="middle" fontSize="10" fill="var(--text-muted)">
+              {etiquetaEje(d.fecha)}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// ─── Treemap: ventas por categoría ───────────────────────────────────────────
+interface RectTreemap extends VentaCategoria {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: string;
+  pct: number;
+}
+
+/**
+ * Treemap slice-and-dice: ordena desc y reparte el lienzo asignando a cada
+ * categoría una rebanada proporcional del rectángulo restante, cortando
+ * siempre a lo largo del lado más largo (alterna horizontal/vertical solo).
+ */
+function construirTreemap(data: VentaCategoria[], granTotal: number): RectTreemap[] {
+  const ordenadas = [...data].sort((a, b) => b.total - a.total);
+  const rects: RectTreemap[] = [];
+  let x = 0, y = 0, w = TREEMAP_W, h = TREEMAP_H;
+  let restante = granTotal;
+
+  ordenadas.forEach((item, i) => {
+    const color = item.Categoria === 'Sin categoría'
+      ? COLOR_SIN_CATEGORIA
+      : COLORES_TREEMAP[i % COLORES_TREEMAP.length];
+    const pct = granTotal > 0 ? (item.total / granTotal) * 100 : 0;
+
+    // El último ocupa todo el rectángulo restante (evita huecos por redondeo).
+    if (i === ordenadas.length - 1) {
+      rects.push({ ...item, x, y, w, h, color, pct });
+      return;
+    }
+
+    const fraccion = restante > 0 ? item.total / restante : 0;
+    if (w >= h) {
+      const ancho = w * fraccion;
+      rects.push({ ...item, x, y, w: ancho, h, color, pct });
+      x += ancho;
+      w -= ancho;
+    } else {
+      const alto = h * fraccion;
+      rects.push({ ...item, x, y, w, h: alto, color, pct });
+      y += alto;
+      h -= alto;
+    }
+    restante -= item.total;
+  });
+
+  return rects;
+}
+
+function TreemapVentasCategoria({ data }: { data: VentaCategoria[] }) {
+  const conVentas = data.filter(c => c.total > 0);
+  const granTotal = conVentas.reduce((acc, c) => acc + c.total, 0);
+  if (conVentas.length === 0 || granTotal === 0) {
+    return <div className={styles.chartEmpty}>Sin ventas en el período seleccionado</div>;
+  }
+
+  const rects = construirTreemap(conVentas, granTotal);
+
+  return (
+    <div className={styles.treemapWrap}>
+      <svg viewBox={`0 0 ${TREEMAP_W} ${TREEMAP_H}`} className={styles.treemapSvg} role="img" aria-label="Ventas por categoría">
+        {rects.map(r => {
+          const cabeEtiqueta = r.w >= MIN_ANCHO_ETIQUETA && r.h >= MIN_ALTO_ETIQUETA;
+          const colorTexto = RELLENOS_CLAROS.has(r.color) ? '#1d3d3a' : '#ffffff';
+          const maxCaracteres = Math.floor((r.w - 16) / ANCHO_APROX_CARACTER);
+          const nombre = r.Categoria.length > maxCaracteres
+            ? `${r.Categoria.slice(0, Math.max(maxCaracteres - 1, 1))}…`
+            : r.Categoria;
+          return (
+            <g key={r.Categoria}>
+              <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.color} stroke="var(--surface)" strokeWidth="2">
+                <title>{`${r.Categoria} — ${fmt(r.total)} (${r.pct.toFixed(1)}%)`}</title>
+              </rect>
+              {cabeEtiqueta && (
+                <>
+                  <text x={r.x + 8} y={r.y + 18} fontSize="12" fontWeight="700" fill={colorTexto} pointerEvents="none">
+                    {nombre}
+                  </text>
+                  <text x={r.x + 8} y={r.y + 34} fontSize="11" fill={colorTexto} opacity="0.9" pointerEvents="none">
+                    {fmt(r.total)}
+                  </text>
+                </>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+
+      <div className={styles.treemapLegend}>
+        {rects.map(r => (
+          <div
+            key={r.Categoria}
+            className={styles.treemapLegendItem}
+            title={`${r.Categoria} — ${fmt(r.total)} (${r.pct.toFixed(1)}%)`}
+          >
+            <span className={styles.legendDot} style={{ background: r.color }} />
+            <span className={styles.treemapLegendLabel}>{r.Categoria}</span>
+            <span className={styles.treemapLegendValue}>{fmt(r.total)}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Barras verticales: gastos por día del período ───────────────────────────
+function BarrasGastosPorDia({ data }: { data: GastoDia[] }) {
+  const maxTotal = Math.max(...data.map(d => d.total), 0);
+  if (data.length === 0 || maxTotal === 0) {
+    return <div className={styles.chartEmpty}>Sin gastos en el período seleccionado</div>;
+  }
+
+  const W = 780, H = 200, PAD = { t: 16, r: 20, b: 36, l: 58 };
+  const innerW = W - PAD.l - PAD.r;
+  const innerH = H - PAD.t - PAD.b;
+
+  const paso = Math.max(1, Math.ceil(maxTotal / 4));
+  const yMax = paso * 4;
+  const toY = (v: number) => PAD.t + innerH - (v / yMax) * innerH;
+
+  // Cada día ocupa una banda; la barra se centra dentro de su banda.
+  const bandaW = innerW / data.length;
+  const barraW = Math.min(Math.max(bandaW * 0.62, 2), 34);
+
+  const yTicks = [0, 1, 2, 3, 4].map(n => ({ v: n * paso, y: toY(n * paso) }));
+  const { paso: pasoEtiquetas, etiqueta: etiquetaEje } = ejeXFechas(data);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="gastosGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f39c12" />
+          <stop offset="100%" stopColor="#e74c3c" />
+        </linearGradient>
+      </defs>
+
+      {/* Rejilla Y */}
+      {yTicks.map(({ v, y }) => (
+        <g key={v}>
+          <line x1={PAD.l} y1={y} x2={W - PAD.r} y2={y} stroke="var(--border)" strokeWidth="1" />
+          <text x={PAD.l - 8} y={y + 4} textAnchor="end" fontSize="10" fill="var(--text-muted)">{fmtCompacto(v)}</text>
+        </g>
+      ))}
+
+      {/* Barras + etiquetas de fecha espaciadas */}
+      {data.map((d, i) => {
+        const xBanda = PAD.l + i * bandaW;
+        const yBarra = toY(d.total);
+        return (
+          <g key={d.fecha}>
+            {d.total > 0 && (
+              <rect
+                x={xBanda + (bandaW - barraW) / 2}
+                y={yBarra}
+                width={barraW}
+                height={PAD.t + innerH - yBarra}
+                rx="2"
+                fill="url(#gastosGrad)"
+              >
+                <title>{`${aFechaLegible(d.fecha)} — ${fmt(d.total)}`}</title>
+              </rect>
+            )}
+            {i % pasoEtiquetas === 0 && (
+              <text x={xBanda + bandaW / 2} y={PAD.t + innerH + 16} textAnchor="middle" fontSize="10" fill="var(--text-muted)">
+                {etiquetaEje(d.fecha)}
+              </text>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -252,7 +532,7 @@ function DonaEstadosCita({ data }: { data: EstadoCita[] }) {
 
 // ─── Barras horizontales: ingresos por servicio ──────────────────────────────
 function BarrasIngresosServicio({ data }: { data: IngresoServicio[] }) {
-  if (data.length === 0) return <div className={styles.chartEmpty}>Sin ingresos pagados en el período</div>;
+  if (data.length === 0) return <div className={styles.chartEmpty}>Sin ingresos registrados en el período</div>;
   const max = Math.max(...data.map(d => d.total), 1);
 
   return (
@@ -384,6 +664,8 @@ export default function DashboardPage() {
       ? aFechaLegible(rango.desde)
       : `${aFechaLegible(rango.desde)} – ${aFechaLegible(rango.hasta)}`;
   const hayPendientes = !loading && kpis.pendientesPago > 0;
+  const hayGastos = !loading && kpis.gastosPeriodo > 0;
+  const balanceNegativo = !loading && kpis.balancePeriodo < 0;
 
   return (
     <div className={styles.container}>
@@ -486,17 +768,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className={`${styles.kpiCard} glass`}>
-          <div className={styles.kpiIcon} style={{ background: 'rgba(167,139,250,0.12)', color: '#a78bfa' }}>
-            <CalendarDays size={22} />
-          </div>
-          <div className={styles.kpiInfo}>
-            <span className={styles.kpiLabel}>Citas del período</span>
-            <span className={styles.kpiValue}>{loading ? '—' : kpis.citasPeriodo}</span>
-            <span className={styles.kpiSub}>{etiquetaPeriodo}</span>
-          </div>
-        </div>
-
         <div className={`${styles.kpiCard} glass ${styles.kpiMain}`}>
           <div className={styles.kpiIcon} style={{ background: 'rgba(42,157,143,0.15)', color: 'var(--gold)' }}>
             <TrendingUp size={22} />
@@ -504,7 +775,34 @@ export default function DashboardPage() {
           <div className={styles.kpiInfo}>
             <span className={styles.kpiLabel}>Ingresos del período</span>
             <span className={styles.kpiValue}>{loading ? '—' : fmt(kpis.ingresosPeriodo)}</span>
-            <span className={styles.kpiSub}>citas pagadas</span>
+            <span className={styles.kpiSub}>Ventas POS + citas pagadas</span>
+          </div>
+        </div>
+
+        <div className={`${styles.kpiCard} glass ${hayGastos ? styles.kpiGasto : ''}`}>
+          <div className={styles.kpiIcon} style={{ background: 'rgba(231,76,60,0.12)', color: '#e74c3c' }}>
+            <Receipt size={22} />
+          </div>
+          <div className={styles.kpiInfo}>
+            <span className={styles.kpiLabel}>Gastos del período</span>
+            <span className={styles.kpiValue}>{loading ? '—' : fmt(kpis.gastosPeriodo)}</span>
+            <span className={styles.kpiSub}>gastos registrados</span>
+          </div>
+        </div>
+
+        <div className={`${styles.kpiCard} glass ${balanceNegativo ? styles.kpiBalanceNegativo : styles.kpiBalancePositivo}`}>
+          <div
+            className={styles.kpiIcon}
+            style={balanceNegativo
+              ? { background: 'rgba(231,76,60,0.12)', color: '#e74c3c' }
+              : { background: 'rgba(46,204,113,0.12)', color: '#2ecc71' }}
+          >
+            <Wallet size={22} />
+          </div>
+          <div className={styles.kpiInfo}>
+            <span className={styles.kpiLabel}>Balance del período</span>
+            <span className={styles.kpiValue}>{loading ? '—' : fmt(kpis.balancePeriodo)}</span>
+            <span className={styles.kpiSub}>ingresos − gastos</span>
           </div>
         </div>
 
@@ -531,50 +829,115 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Gráficas: línea + dona */}
+      {/* Fila principal de ventas: línea diaria + treemap por categoría */}
       <div className={styles.chartsRow}>
         <div className={`${styles.chartCard} glass`}>
           <div className={styles.chartHeader}>
             <div>
-              <h3 className={styles.chartTitle}>Citas por día del período</h3>
-              <p className={styles.chartSub}>Citas activas · {etiquetaPeriodo}</p>
+              <h3 className={styles.chartTitle}>Ventas por día</h3>
+              <p className={styles.chartSub}>Ventas POS no canceladas · {etiquetaPeriodo}</p>
             </div>
           </div>
           <div className={styles.chartBody}>
             {loading
               ? <div className={styles.chartEmpty}>Cargando...</div>
-              : <LineaCitasPorDia data={datos?.citasPorDia ?? []} />}
+              : <LineaVentasPorDia data={datos?.ventasPorDia ?? []} />}
           </div>
         </div>
 
         <div className={`${styles.chartCard} glass`}>
           <div className={styles.chartHeader}>
             <div>
-              <h3 className={styles.chartTitle}>Estados de cita</h3>
-              <p className={styles.chartSub}>Distribución · {etiquetaPeriodo}</p>
+              <h3 className={styles.chartTitle}>Ventas por categoría</h3>
+              <p className={styles.chartSub}>Distribución del monto vendido · {etiquetaPeriodo}</p>
             </div>
           </div>
           <div className={styles.chartBody}>
             {loading
               ? <div className={styles.chartEmpty}>Cargando...</div>
-              : <DonaEstadosCita data={datos?.estadosCita ?? []} />}
+              : <TreemapVentasCategoria data={datos?.ventasPorCategoria ?? []} />}
           </div>
         </div>
       </div>
 
-      {/* Barras de ingresos + tabla de refuerzos */}
+      {/* Segunda fila: gastos diarios + ingresos por servicio */}
       <div className={styles.chartsRow2}>
         <div className={`${styles.chartCard} glass`}>
           <div className={styles.chartHeader}>
             <div>
+              <h3 className={styles.chartTitle}>Gastos por día</h3>
+              <p className={styles.chartSub}>Gastos activos · {etiquetaPeriodo}</p>
+            </div>
+          </div>
+          <div className={styles.chartBody}>
+            {loading
+              ? <div className={styles.chartEmpty}>Cargando...</div>
+              : <BarrasGastosPorDia data={datos?.gastosPorDia ?? []} />}
+          </div>
+        </div>
+
+        <div className={`${styles.chartCard} glass`}>
+          <div className={styles.chartHeader}>
+            <div>
               <h3 className={styles.chartTitle}>Ingresos por servicio</h3>
-              <p className={styles.chartSub}>Top 10 de citas pagadas · {etiquetaPeriodo}</p>
+              <p className={styles.chartSub}>Top 10 · ventas POS y citas pagadas · {etiquetaPeriodo}</p>
             </div>
           </div>
           <div className={styles.chartBody}>
             {loading
               ? <div className={styles.chartEmpty}>Cargando...</div>
               : <BarrasIngresosServicio data={datos?.ingresosPorServicio ?? []} />}
+          </div>
+        </div>
+      </div>
+
+      {/* ─── Sección: Citas ─── */}
+      <section className={styles.seccionCitas} aria-label="Citas del período">
+        <div className={styles.seccionHeader}>
+          <CalendarDays size={20} color="var(--gold)" />
+          <h2 className={styles.seccionTitulo}>Citas</h2>
+        </div>
+
+        <div className={styles.kpiCitasWrap}>
+          <div className={`${styles.kpiCard} glass`}>
+            <div className={styles.kpiIcon} style={{ background: 'rgba(167,139,250,0.12)', color: '#a78bfa' }}>
+              <CalendarDays size={22} />
+            </div>
+            <div className={styles.kpiInfo}>
+              <span className={styles.kpiLabel}>Citas del período</span>
+              <span className={styles.kpiValue}>{loading ? '—' : kpis.citasPeriodo}</span>
+              <span className={styles.kpiSub}>{etiquetaPeriodo}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.chartsRow}>
+          <div className={`${styles.chartCard} glass`}>
+            <div className={styles.chartHeader}>
+              <div>
+                <h3 className={styles.chartTitle}>Citas por día del período</h3>
+                <p className={styles.chartSub}>Citas activas · {etiquetaPeriodo}</p>
+              </div>
+            </div>
+            <div className={styles.chartBody}>
+              {loading
+                ? <div className={styles.chartEmpty}>Cargando...</div>
+                : <LineaCitasPorDia data={datos?.citasPorDia ?? []} />}
+            </div>
+          </div>
+
+          <div className={`${styles.chartCard} glass`}>
+            <div className={styles.chartHeader}>
+              <div>
+                <h3 className={styles.chartTitle}>Estados de cita</h3>
+                <p className={styles.chartSub}>Distribución · {etiquetaPeriodo}</p>
+              </div>
+            </div>
+            <div className={styles.chartBody}>
+              {loading
+                ? <div className={styles.chartEmpty}>Cargando...</div>
+                : <DonaEstadosCita data={datos?.estadosCita ?? []} />}
+            </div>
           </div>
         </div>
 
@@ -589,7 +952,7 @@ export default function DashboardPage() {
             <TablaRefuerzos data={datos?.topRefuerzos ?? []} loading={loading} />
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
