@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { UserCheck, Plus, Search, Edit2, Trash2, X, Save } from 'lucide-react';
+import DetalleModal from '@/components/Detalle/DetalleModal';
 import styles from './clientes.module.css';
 
 interface Cliente {
@@ -31,6 +32,8 @@ export default function ClientesPage() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [modal, setModal] = useState<{ open: boolean; cliente: Cliente | null }>({ open: false, cliente: null });
+  // Ficha de detalle: id del cliente cuyas mascotas, historial, citas y ventas se muestran.
+  const [fichaCliente, setFichaCliente] = useState<number | null>(null);
   const [formData, setFormData] = useState({ ...FORM_VACIO });
   const [saving, setSaving] = useState(false);
 
@@ -159,7 +162,12 @@ export default function ClientesPage() {
               </tr>
             ) : (
               filteredClientes.map(c => (
-                <tr key={c.IdCliente}>
+                <tr
+                  key={c.IdCliente}
+                  className={styles.filaClicable}
+                  onClick={() => setFichaCliente(c.IdCliente)}
+                  title="Ver ficha completa: mascotas, historial, citas y ventas"
+                >
                   <td>
                     <div className={styles.clientName}>
                       <div className={styles.avatar}>{c.NombreCliente.charAt(0)}</div>
@@ -175,6 +183,7 @@ export default function ClientesPage() {
                         rel="noopener noreferrer"
                         className={styles.waLink}
                         title="Abrir chat de WhatsApp"
+                        onClick={(e) => e.stopPropagation()}
                       >
                         {c.WhatsApp}
                       </a>
@@ -183,7 +192,8 @@ export default function ClientesPage() {
                     )}
                   </td>
                   <td>{c.CorreoElectronico || '-'}</td>
-                  <td style={{ textAlign: 'right' }}>
+                  {/* Los botones detienen la propagación para no abrir la ficha. */}
+                  <td style={{ textAlign: 'right' }} onClick={(e) => e.stopPropagation()}>
                     <div className={styles.actions}>
                       <button onClick={() => handleOpenModal(c)} className={styles.editBtn} title="Editar">
                         <Edit2 size={16} />
@@ -199,6 +209,13 @@ export default function ClientesPage() {
           </tbody>
         </table>
       </div>
+
+      {fichaCliente !== null && (
+        <DetalleModal
+          ambitoInicial={{ tipo: 'cliente', id: fichaCliente }}
+          onCerrar={() => setFichaCliente(null)}
+        />
+      )}
 
       {modal.open && (
         <div className={styles.modalOverlay}>

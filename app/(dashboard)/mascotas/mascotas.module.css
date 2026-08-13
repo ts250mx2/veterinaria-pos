@@ -114,6 +114,16 @@
   border-bottom: none;
 }
 
+/* La fila completa abre la ficha de detalle de la mascota. */
+.filaClicable {
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.filaClicable:hover td {
+  background: rgba(42, 157, 143, 0.06);
+}
+
 .petName {
   font-weight: 600;
 }

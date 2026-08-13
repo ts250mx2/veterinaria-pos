@@ -550,6 +550,289 @@
   color: #2ecc71;
 }
 
+/* ─── Tarjetas clicables (abren el detalle de su número) ─── */
+.tarjetaClicable {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.tarjetaClicable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+}
+
+.tarjetaClicable:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.kpiCard .kpiInfo {
+  min-width: 0;
+}
+
+/* Flecha de «hay más»: discreta en reposo, visible al enfocar o pasar el cursor */
+.chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  opacity: 0.35;
+  transition: var(--ease);
+}
+
+.tarjetaClicable:hover .chevron,
+.tarjetaClicable:focus-visible .chevron {
+  opacity: 1;
+  color: var(--gold);
+  transform: translateX(2px);
+}
+
+/* Botón «Ver detalle» del encabezado de cada gráfica */
+.detalleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.detalleBtn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--surface);
+}
+
+.detalleBtn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ─── Modal de detalle ─── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modalDetalle {
+  width: 100%;
+  max-width: 920px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.modalHeader {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.modalTituloWrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.modalTitulo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* Ruta de navegación del drill-down (niveles anteriores) */
+.migas {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.volverBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  background: var(--surface-2);
+  transition: var(--ease);
+  flex-shrink: 0;
+}
+
+.volverBtn:hover {
+  background: var(--gold);
+  color: #ffffff;
+}
+
+.volverBtn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.modalSub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.closeBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: var(--ease);
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.modalBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-y: auto;
+}
+
+.modalCargando {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem 0;
+}
+
+/* Chips de totales: cuadran el detalle con el número de la tarjeta */
+.resumenChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.resumenChip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.resumenEtiqueta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.resumenValor {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.alineadoDerecha {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.avisoTruncado {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* Invitación a abrir un renglón cuando el detalle tiene segundo nivel */
+.pistaDetalle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.filaClicable {
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.filaClicable:hover td,
+.filaClicable:focus-visible td {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.filaClicable:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.filaClicable td:first-child {
+  font-weight: 700;
+}
+
+.footerBotones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.modalFooter {
+  padding: 1rem 1.5rem;
+  background: var(--surface-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.conteoFilas {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cancelBtn {
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--r);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.cancelBtn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
 /* ─── Errores ─── */
 .errorMsg {
   background: rgba(231, 76, 60, 0.1);

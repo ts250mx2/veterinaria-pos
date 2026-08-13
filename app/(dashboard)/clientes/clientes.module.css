@@ -87,6 +87,16 @@
   border-bottom: none;
 }
 
+/* La fila completa abre la ficha de detalle del cliente. */
+.filaClicable {
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.filaClicable:hover td {
+  background: rgba(42, 157, 143, 0.06);
+}
+
 .clientName {
   display: flex;
   align-items: center;

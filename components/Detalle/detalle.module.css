@@ -1,0 +1,408 @@
+/* Ficha de detalle compartida por mascotas y clientes.
+   Reutiliza las variables del tema definidas en globals.css. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 1040px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+}
+
+/* ── Encabezado: identidad de la mascota o el cliente ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(42, 157, 143, 0.10), transparent);
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+}
+
+.avatarPlaceholder {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(42, 157, 143, 0.12);
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 800;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.headerInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.headerTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.headerSub {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.headerSub span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.closeBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ── Tira de indicadores ── */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.resumenItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.resumenLabel {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.resumenValor {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.resumenAcento { color: var(--gold); }
+.resumenAlerta { color: #f39c12; }
+
+/* ── Pestañas ── */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tab:hover { color: var(--text); }
+
+.tabActiva {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.tabConteo {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.tabActiva .tabConteo {
+  background: rgba(42, 157, 143, 0.16);
+  color: var(--gold);
+}
+
+/* ── Cuerpo ── */
+.body {
+  padding: 1.25rem 1.5rem 1.75rem;
+  overflow-y: auto;
+}
+
+.estado {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 1rem 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r);
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  color: var(--danger);
+  font-size: 0.88rem;
+}
+
+/* ── Tablas ── */
+.tablaWrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+
+.tabla th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: rgba(42, 157, 143, 0.05);
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tabla td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tabla tbody tr:last-child td { border-bottom: none; }
+
+.derecha { text-align: right; }
+.negrita { font-weight: 700; }
+.sinDatos {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+}
+
+.subTexto {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* ── Insignias ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badgeNeutro   { background: rgba(127, 140, 141, 0.16); color: var(--text-muted); }
+.badgeAzul     { background: rgba(52, 152, 219, 0.14);  color: #3498db; }
+.badgeTeal     { background: rgba(42, 157, 143, 0.14);  color: var(--gold); }
+.badgeVerde    { background: rgba(46, 204, 113, 0.14);  color: #2aa35a; }
+.badgeAmbar    { background: rgba(243, 156, 18, 0.16);  color: #d68910; }
+.badgeRojo     { background: rgba(231, 76, 60, 0.14);   color: var(--danger); }
+
+/* ── Partidas de una venta ── */
+.partidas {
+  margin-top: 0.4rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.partida {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.partidaExtra { padding-left: 0.75rem; opacity: 0.85; }
+
+/* ── Tarjetas del historial clínico ── */
+.visitas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.visita {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+}
+
+.visitaHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.visitaFecha {
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.visitaCampos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.campoLabel {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.campoValor {
+  font-size: 0.86rem;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+/* ── Rejilla de mascotas del cliente ── */
+.mascotasGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+
+.mascotaCard {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  text-align: left;
+  width: 100%;
+}
+
+.mascotaCard:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 14px var(--gold-glow);
+}
+
+.mascotaThumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mascotaThumbPlaceholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(42, 157, 143, 0.12);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.mascotaNombre {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Fila clicable en las tablas de las páginas ── */
+.filaClicable { cursor: pointer; }
+
+@media (max-width: 640px) {
+  .header { padding: 1.15rem; }
+  .resumen { padding: 1rem 1.15rem; }
+  .tabs { padding: 0 1.15rem; }
+  .body { padding: 1.15rem; }
+}

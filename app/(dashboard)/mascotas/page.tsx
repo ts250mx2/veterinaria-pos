@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { PawPrint, Plus, Search, Edit2, Trash2, X, Save, Camera } from 'lucide-react';
 import { especieConEmoji } from '@/lib/especies';
+import DetalleModal from '@/components/Detalle/DetalleModal';
 import styles from './mascotas.module.css';
 
 interface Mascota {
@@ -110,6 +111,8 @@ export default function MascotasPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [especieFilter, setEspecieFilter] = useState('');
   const [modal, setModal] = useState<{ open: boolean; mascota: Mascota | null }>({ open: false, mascota: null });
+  // Ficha de detalle: id de la mascota cuyo historial, citas y ventas se muestran.
+  const [fichaMascota, setFichaMascota] = useState<number | null>(null);
   const [formData, setFormData] = useState<MascotaForm>(FORM_VACIO);
   const [clienteSearch, setClienteSearch] = useState('');
   const [showClienteList, setShowClienteList] = useState(false);
@@ -460,7 +463,12 @@ export default function MascotasPage() {
               </tr>
             ) : (
               filteredMascotas.map(m => (
-                <tr key={m.IdMascota}>
+                <tr
+                  key={m.IdMascota}
+                  className={styles.filaClicable}
+                  onClick={() => setFichaMascota(m.IdMascota)}
+                  title="Ver ficha completa: historial, citas y ventas"
+                >
                   <td>
                     {m.ArchivoImagen ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -483,7 +491,8 @@ export default function MascotasPage() {
                       {m.Esterilizado ? 'Sí' : 'No'}
                     </span>
                   </td>
-                  <td style={{ textAlign: 'right' }}>
+                  {/* Los botones detienen la propagación para no abrir la ficha. */}
+                  <td style={{ textAlign: 'right' }} onClick={(e) => e.stopPropagation()}>
                     <div className={styles.actions}>
                       <button onClick={() => handleOpenModal(m)} className={styles.editBtn} title="Editar">
                         <Edit2 size={16} />
@@ -499,6 +508,13 @@ export default function MascotasPage() {
           </tbody>
         </table>
       </div>
+
+      {fichaMascota !== null && (
+        <DetalleModal
+          ambitoInicial={{ tipo: 'mascota', id: fichaMascota }}
+          onCerrar={() => setFichaMascota(null)}
+        />
+      )}
 
       {modal.open && (
         <div className={styles.modalOverlay}>

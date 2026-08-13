@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import db from '@/lib/db';
+import { aNumero, limitesSql, MS_POR_DIA, resolverRango, utcAFecha } from '@/lib/dashboard-rango';
 
 /**
  * Estadísticas del dashboard ejecutivo veterinario.
@@ -30,13 +31,6 @@ const DIAS_VENTANA_REFUERZOS = 30;
 const DIAS_TOLERANCIA_VENCIDOS = 7;
 const TOP_SERVICIOS = 10;
 const TOP_REFUERZOS = 5;
-
-const ANIO_MINIMO = 2000;
-const ANIO_MAXIMO = 2100;
-
-const REGEX_FECHA = /^\d{4}-\d{2}-\d{2}$/;
-const MS_POR_DIA = 86_400_000;
-const DIAS_MAXIMOS_RANGO = 366;
 
 interface FilaTotal {
   total: number | string | null;
@@ -72,37 +66,6 @@ interface FilaRefuerzo {
   diasFaltantes: number | string;
 }
 
-/** Convierte valores de MySQL (DECIMAL llega como string) a número seguro. */
-function aNumero(valor: number | string | null | undefined): number {
-  const numero = Number(valor ?? 0);
-  return Number.isFinite(numero) ? numero : 0;
-}
-
-/**
- * Convierte 'YYYY-MM-DD' a milisegundos UTC de la medianoche de ese día.
- * Devuelve null si el formato es incorrecto o la fecha no existe (ej. 2026-02-30).
- */
-function fechaAUtc(fecha: string): number | null {
-  if (!REGEX_FECHA.test(fecha)) return null;
-  const [anio, mes, dia] = fecha.split('-').map(Number);
-  const utc = Date.UTC(anio, mes - 1, dia);
-  const verificacion = new Date(utc);
-  const esFechaReal =
-    verificacion.getUTCFullYear() === anio &&
-    verificacion.getUTCMonth() === mes - 1 &&
-    verificacion.getUTCDate() === dia;
-  return esFechaReal ? utc : null;
-}
-
-/** Formatea milisegundos UTC como 'YYYY-MM-DD'. */
-function utcAFecha(utc: number): string {
-  const fecha = new Date(utc);
-  const anio = fecha.getUTCFullYear();
-  const mes = String(fecha.getUTCMonth() + 1).padStart(2, '0');
-  const dia = String(fecha.getUTCDate()).padStart(2, '0');
-  return `${anio}-${mes}-${dia}`;
-}
-
 /**
  * Construye la serie diaria completa del rango [utcDesde, utcHasta] a partir
  * de filas agregadas por SQL, incluyendo con 0 los días sin registros.
@@ -126,53 +89,6 @@ function serieDiariaCompleta(
   return serie;
 }
 
-/**
- * Resuelve los parámetros de la petición a un rango inclusivo [desde, hasta]
- * expresado en milisegundos UTC, o devuelve el mensaje de error de validación.
- */
-function resolverRango(
-  searchParams: URLSearchParams
-): { utcDesde: number; utcHasta: number } | { error: string } {
-  const paramDesde = searchParams.get('desde');
-  const paramHasta = searchParams.get('hasta');
-
-  if (paramDesde !== null || paramHasta !== null) {
-    if (paramDesde === null || paramHasta === null) {
-      return { error: 'Se requieren ambos parámetros: desde y hasta (YYYY-MM-DD)' };
-    }
-    const utcDesde = fechaAUtc(paramDesde);
-    if (utcDesde === null) {
-      return { error: 'Parámetro desde inválido: se espera una fecha real con formato YYYY-MM-DD' };
-    }
-    const utcHasta = fechaAUtc(paramHasta);
-    if (utcHasta === null) {
-      return { error: 'Parámetro hasta inválido: se espera una fecha real con formato YYYY-MM-DD' };
-    }
-    if (utcDesde > utcHasta) {
-      return { error: 'El parámetro desde debe ser menor o igual que hasta' };
-    }
-    const diasDelRango = (utcHasta - utcDesde) / MS_POR_DIA + 1;
-    if (diasDelRango > DIAS_MAXIMOS_RANGO) {
-      return { error: `El rango solicitado supera el máximo permitido de ${DIAS_MAXIMOS_RANGO} días` };
-    }
-    return { utcDesde, utcHasta };
-  }
-
-  // Compatibilidad: ?anio&mes (default: mes actual) → rango del mes completo.
-  const hoy = new Date();
-  const anio = parseInt(searchParams.get('anio') ?? String(hoy.getFullYear()), 10);
-  const mes = parseInt(searchParams.get('mes') ?? String(hoy.getMonth() + 1), 10);
-
-  if (!Number.isInteger(anio) || anio < ANIO_MINIMO || anio > ANIO_MAXIMO) {
-    return { error: 'Parámetro anio inválido' };
-  }
-  if (!Number.isInteger(mes) || mes < 1 || mes > 12) {
-    return { error: 'Parámetro mes inválido (1..12)' };
-  }
-  // Date.UTC(anio, mes, 0) = último día del mes solicitado.
-  return { utcDesde: Date.UTC(anio, mes - 1, 1), utcHasta: Date.UTC(anio, mes, 0) };
-}
-
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -184,8 +100,7 @@ export async function GET(request: Request) {
     const { utcDesde, utcHasta } = rango;
 
     // Rango semiabierto [inicio, fin) para aprovechar el índice de FechaCita.
-    const inicio = `${utcAFecha(utcDesde)} 00:00:00`;
-    const fin = `${utcAFecha(utcHasta + MS_POR_DIA)} 00:00:00`;
+    const { inicio, fin } = limitesSql(rango);
 
     // Consultas independientes: se ejecutan en paralelo.
     const [
