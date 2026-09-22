@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Store, User, AtSign, Mail, Phone, Lock, ArrowRight, PawPrint } from 'lucide-react';
+import { Store, User, AtSign, Mail, Phone, Lock, ArrowRight } from 'lucide-react';
 import { toDominio } from '@/lib/domain';
 import LogoDropZone from '@/components/LogoDropZone';
 import styles from './registro.module.css';
@@ -81,10 +82,10 @@ export default function RegistroPage() {
       <div className={`${styles.card} glass animate-scale`}>
         <div className={styles.header}>
           <div className={styles.logoWrap}>
-            <PawPrint size={40} color="var(--gold)" />
+            <Image src="/brand/mascotaloca-icon.png" width={72} height={72} alt="MascotaLoca.com" priority />
           </div>
-          <h1>Veterinaria POS</h1>
-          <p>Crea tu proyecto y empieza a administrar tu negocio</p>
+          <h1>MascotaLoca.com</h1>
+          <p>Crea el espacio de tu veterinaria y empieza a vender</p>
         </div>
 
         <form onSubmit={handleSubmit} className={styles.form} autoComplete="off">

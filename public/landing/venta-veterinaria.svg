@@ -1,0 +1,53 @@
+<svg width="920" height="570" viewBox="0 0 920 570" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="570" fill="#F6FBFA"/>
+  <rect width="176" height="570" fill="#031C43"/>
+  <rect x="24" y="28" width="42" height="42" rx="13" fill="#25C5CF"/>
+  <path d="M39 50c3-7 8-7 11 0M36 46c-5-1-5-7-2-8 4-2 6 3 2 8Zm17 0c5-1 5-7 2-8-4-2-6 3-2 8Z" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <text x="77" y="54" fill="white" font-family="Arial, sans-serif" font-size="14" font-weight="700">Vet POS</text>
+  <rect x="20" y="105" width="136" height="42" rx="11" fill="#28655C"/>
+  <circle cx="41" cy="126" r="6" stroke="#8BE1D5" stroke-width="2"/>
+  <text x="57" y="131" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="700">Nueva venta</text>
+  <g fill="#94B6B0" font-family="Arial, sans-serif" font-size="11">
+    <text x="48" y="183">Dashboard</text><text x="48" y="226">Agenda</text><text x="48" y="269">Clientes</text><text x="48" y="312">Mascotas</text>
+  </g>
+  <g stroke="#6C938C" stroke-width="2"><path d="M28 179h12M28 222h12M28 265h12M28 308h12"/></g>
+  <text x="210" y="53" fill="#183C36" font-family="Arial, sans-serif" font-size="22" font-weight="700">Punto de venta</text>
+  <text x="210" y="78" fill="#819690" font-family="Arial, sans-serif" font-size="12">Miércoles, 19 de agosto</text>
+  <rect x="210" y="106" width="430" height="46" rx="13" fill="white" stroke="#DDEBE8"/>
+  <circle cx="234" cy="129" r="7" stroke="#7C9791" stroke-width="2"/><path d="m239 134 5 5" stroke="#7C9791" stroke-width="2"/>
+  <text x="257" y="134" fill="#9AACA8" font-family="Arial, sans-serif" font-size="12">Buscar producto o servicio…</text>
+  <g font-family="Arial, sans-serif" font-size="11" font-weight="700">
+    <rect x="210" y="169" width="70" height="30" rx="15" fill="#00AEBE"/><text x="230" y="188" fill="white">Todos</text>
+    <rect x="289" y="169" width="92" height="30" rx="15" fill="#E7F2EF"/><text x="309" y="188" fill="#52726B">Consulta</text>
+    <rect x="390" y="169" width="94" height="30" rx="15" fill="#E7F2EF"/><text x="409" y="188" fill="#52726B">Farmacia</text>
+  </g>
+  <g>
+    <rect x="210" y="220" width="128" height="142" rx="16" fill="white" stroke="#DDEBE8"/>
+    <rect x="222" y="232" width="104" height="65" rx="11" fill="#DFF5EF"/>
+    <circle cx="274" cy="263" r="20" fill="#79D6C9"/><path d="M266 267c5 4 11 4 16 0M268 257h1M279 257h1" stroke="#155F56" stroke-width="3" stroke-linecap="round"/>
+    <text x="222" y="319" fill="#234A43" font-family="Arial, sans-serif" font-size="11" font-weight="700">Consulta general</text>
+    <text x="222" y="344" fill="#00AEBE" font-family="Arial, sans-serif" font-size="15" font-weight="700">$450.00</text>
+    <rect x="350" y="220" width="128" height="142" rx="16" fill="white" stroke="#DDEBE8"/>
+    <rect x="362" y="232" width="104" height="65" rx="11" fill="#FFF0ED"/>
+    <path d="M406 248h16v32h-16zM410 242h8v6h-8z" fill="#FF543D"/>
+    <text x="362" y="319" fill="#234A43" font-family="Arial, sans-serif" font-size="11" font-weight="700">Antiparasitario</text>
+    <text x="362" y="344" fill="#00AEBE" font-family="Arial, sans-serif" font-size="15" font-weight="700">$285.00</text>
+    <rect x="490" y="220" width="128" height="142" rx="16" fill="white" stroke="#DDEBE8"/>
+    <rect x="502" y="232" width="104" height="65" rx="11" fill="#EEF1FA"/>
+    <path d="M531 273c5-24 41-24 46 0-13 10-33 10-46 0Z" fill="#768CC6"/><circle cx="545" cy="256" r="3" fill="#fff"/><circle cx="564" cy="256" r="3" fill="#fff"/>
+    <text x="502" y="319" fill="#234A43" font-family="Arial, sans-serif" font-size="11" font-weight="700">Baño completo</text>
+    <text x="502" y="344" fill="#00AEBE" font-family="Arial, sans-serif" font-size="15" font-weight="700">$320.00</text>
+  </g>
+  <rect x="664" y="28" width="228" height="514" rx="22" fill="white" stroke="#D7E8E4"/>
+  <text x="686" y="63" fill="#183C36" font-family="Arial, sans-serif" font-size="17" font-weight="700">Venta actual</text>
+  <rect x="686" y="83" width="184" height="46" rx="12" fill="#F2F8F6"/>
+  <circle cx="707" cy="106" r="10" fill="#D2EEE8"/><text x="725" y="104" fill="#335B53" font-family="Arial, sans-serif" font-size="10" font-weight="700">Luna · Beagle</text><text x="725" y="119" fill="#8A9C98" font-family="Arial, sans-serif" font-size="9">Dueña: Ana Torres</text>
+  <g font-family="Arial, sans-serif"><text x="686" y="166" fill="#234A43" font-size="11" font-weight="700">Consulta general</text><text x="836" y="166" fill="#234A43" font-size="11" font-weight="700">$450</text><text x="686" y="203" fill="#234A43" font-size="11" font-weight="700">Antiparasitario</text><text x="836" y="203" fill="#234A43" font-size="11" font-weight="700">$285</text></g>
+  <path d="M686 229h184" stroke="#DFEBE8"/>
+  <text x="686" y="265" fill="#647D77" font-family="Arial, sans-serif" font-size="12">Total</text><text x="802" y="267" fill="#031C43" font-family="Arial, sans-serif" font-size="22" font-weight="700">$735</text>
+  <rect x="686" y="292" width="184" height="54" rx="13" fill="#00AEBE"/><text x="736" y="324" fill="white" font-family="Arial, sans-serif" font-size="13" font-weight="700">Cobrar venta</text>
+  <rect x="686" y="363" width="184" height="116" rx="14" fill="#F7FAF9"/>
+  <text x="702" y="389" fill="#78908A" font-family="Arial, sans-serif" font-size="10">Método de pago</text>
+  <rect x="702" y="404" width="68" height="52" rx="10" fill="#DFF5EF"/><text x="717" y="435" fill="#17685E" font-family="Arial, sans-serif" font-size="10" font-weight="700">Efectivo</text>
+  <rect x="780" y="404" width="72" height="52" rx="10" fill="white" stroke="#E0EAE8"/><text x="797" y="435" fill="#78908A" font-family="Arial, sans-serif" font-size="10" font-weight="700">Tarjeta</text>
+</svg>

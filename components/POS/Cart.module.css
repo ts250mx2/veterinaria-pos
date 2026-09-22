@@ -29,7 +29,7 @@
 .accountBtn:hover { background: var(--surface-2); color: var(--gold); }
 .activeAccount {
   color: var(--gold);
-  background: rgba(42,157,143,0.1);
+  background: rgba(0,174,190,0.1);
   border-bottom: 2px solid var(--gold);
 }
 
@@ -98,7 +98,7 @@
 .itemThumbEmpty {
   width: 44px; height: 44px;
   border-radius: var(--r-sm);
-  background: linear-gradient(135deg, rgba(42,157,143,0.2), rgba(42,157,143,0.1));
+  background: linear-gradient(135deg, rgba(0,174,190,0.2), rgba(0,174,190,0.1));
   display: flex; align-items: center; justify-content: center;
   font-size: 1.2rem; font-weight: 800;
   color: var(--gold);
@@ -154,7 +154,7 @@
   color: var(--text-muted);
   transition: var(--ease);
 }
-.qtyBtn:hover { background: rgba(42,157,143,0.12); color: var(--gold); }
+.qtyBtn:hover { background: rgba(0,174,190,0.12); color: var(--gold); }
 .quantity span { font-size: 0.85rem; font-weight: 600; min-width: 18px; text-align: center; }
 
 .footer {
@@ -191,10 +191,10 @@
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   transition: var(--ease);
-  box-shadow: 0 4px 16px rgba(42,157,143,0.35);
+  box-shadow: 0 4px 16px rgba(0,174,190,0.35);
 }
 .checkoutBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(42,157,143,0.5);
+  box-shadow: 0 8px 24px rgba(0,174,190,0.5);
 }
 .checkoutBtn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }

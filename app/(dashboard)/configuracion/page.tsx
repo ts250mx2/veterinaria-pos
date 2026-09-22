@@ -11,7 +11,7 @@ export default function ConfiguracionPage() {
     Footer1: '', Footer2: '', Footer3: '',
     PrintKitchenDefault: 0, RequireCustomerName: 1,
     AppTitle: '', LogoPath: '',
-    PrimaryColor: '#2a9d8f', PrimaryHover: '#1f7a70', AccentColor: '#6fc7ba'
+    PrimaryColor: '#00aebe', PrimaryHover: '#007e8d', AccentColor: '#58dbe1'
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);

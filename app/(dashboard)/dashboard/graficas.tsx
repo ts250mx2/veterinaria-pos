@@ -12,22 +12,22 @@ import type {
 // Colores fijos por estado de cita (catálogo tblEstadosCita).
 const COLORES_ESTADO: Record<number, string> = {
   1: '#3498db', // Programada — azul
-  2: '#2a9d8f', // Confirmada — teal
+  2: '#00aebe', // Confirmada — teal
   3: '#2ecc71', // Completada — verde
   4: '#e74c3c', // Cancelada — rojo
   5: '#f39c12', // Reprogramada — ámbar
 };
 
 const COLORES_BARRAS = [
-  'var(--gold)', '#2a9d8f', '#3498db', '#2ecc71', '#f39c12',
+  'var(--gold)', '#00aebe', '#3498db', '#2ecc71', '#f39c12',
   '#a78bfa', '#fb923c', '#60a5fa', '#f472b6', '#34d399',
 ];
 
 // Paleta del treemap de ventas por categoría (teal y variaciones del tema).
-const COLORES_TREEMAP = ['#2a9d8f', '#1f7a70', '#6fc7ba', '#8ab17d', '#e9c46a', '#f4a261', '#e76f51'];
+const COLORES_TREEMAP = ['#00aebe', '#007e8d', '#58dbe1', '#8ab17d', '#e9c46a', '#f4a261', '#e76f51'];
 const COLOR_SIN_CATEGORIA = '#7f8c8d';
 /** Rellenos claros del treemap que necesitan texto oscuro para contraste. */
-const RELLENOS_CLAROS = new Set(['#6fc7ba', '#8ab17d', '#e9c46a', '#f4a261']);
+const RELLENOS_CLAROS = new Set(['#58dbe1', '#8ab17d', '#e9c46a', '#f4a261']);
 
 // Lienzo del treemap y umbrales para dibujar la etiqueta dentro del rectángulo.
 const TREEMAP_W = 600;
@@ -141,8 +141,8 @@ export function LineaVentasPorDia({ data }: { data: VentaDia[] }) {
     <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} preserveAspectRatio="none">
       <defs>
         <linearGradient id="ventasGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2a9d8f" stopOpacity="0.3" />
-          <stop offset="100%" stopColor="#2a9d8f" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#00aebe" stopOpacity="0.3" />
+          <stop offset="100%" stopColor="#00aebe" stopOpacity="0.02" />
         </linearGradient>
       </defs>
 
@@ -158,12 +158,12 @@ export function LineaVentasPorDia({ data }: { data: VentaDia[] }) {
       <polygon points={areaPoints} fill="url(#ventasGrad)" />
 
       {/* Línea */}
-      <polyline points={points} fill="none" stroke="#2a9d8f" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={points} fill="none" stroke="#00aebe" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
 
       {/* Puntos + etiquetas de fecha espaciadas para no saturar */}
       {data.map((d, i) => (
         <g key={d.fecha}>
-          <circle cx={toX(i)} cy={toY(d.total)} r="3.5" fill="#2a9d8f" stroke="var(--surface)" strokeWidth="2">
+          <circle cx={toX(i)} cy={toY(d.total)} r="3.5" fill="#00aebe" stroke="var(--surface)" strokeWidth="2">
             <title>{`${aFechaLegible(d.fecha)} — ${fmt(d.total)}`}</title>
           </circle>
           {i % pasoEtiquetas === 0 && (

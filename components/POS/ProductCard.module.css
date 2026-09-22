@@ -13,7 +13,7 @@
 .card:hover:not(.disabled) {
   transform: translateY(-3px);
   border-color: var(--gold);
-  box-shadow: 0 8px 24px rgba(42,157,143,0.25);
+  box-shadow: 0 8px 24px rgba(0,174,190,0.25);
 }
 
 .disabled {

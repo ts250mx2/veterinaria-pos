@@ -52,15 +52,15 @@
 }
 
 .navLink:hover {
-  background: rgba(42, 157, 143, 0.10);
+  background: rgba(0,174,190, 0.10);
   color: var(--gold);
 }
 
 .active {
-  background: linear-gradient(135deg, rgba(42,157,143,0.18), rgba(31,122,112,0.12));
+  background: linear-gradient(135deg, rgba(0,174,190,0.18), rgba(31,122,112,0.12));
   color: var(--gold) !important;
   font-weight: 600;
-  border: 1px solid rgba(42,157,143,0.25);
+  border: 1px solid rgba(0,174,190,0.25);
 }
 
 .footer {
@@ -79,7 +79,7 @@
   font-size: 0.85rem;
   transition: var(--ease);
 }
-.collapseBtn:hover { color: var(--gold); background: rgba(42,157,143,0.08); }
+.collapseBtn:hover { color: var(--gold); background: rgba(0,174,190,0.08); }
 
 .openBtn {
   position: fixed;
@@ -92,10 +92,10 @@
   align-items: center;
   justify-content: center;
   z-index: 91;
-  box-shadow: 0 4px 16px rgba(42,157,143,0.4);
+  box-shadow: 0 4px 16px rgba(0,174,190,0.4);
   transition: var(--ease);
 }
 .openBtn:hover {
   transform: scale(1.1);
-  box-shadow: 0 6px 24px rgba(42,157,143,0.6);
+  box-shadow: 0 6px 24px rgba(0,174,190,0.6);
 }

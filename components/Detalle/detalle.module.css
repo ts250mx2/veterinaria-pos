@@ -32,7 +32,7 @@
   gap: 1rem;
   padding: 1.5rem;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(135deg, rgba(42, 157, 143, 0.10), transparent);
+  background: linear-gradient(135deg, rgba(0,174,190, 0.10), transparent);
 }
 
 .avatar {
@@ -51,7 +51,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(42, 157, 143, 0.12);
+  background: rgba(0,174,190, 0.12);
   color: var(--gold);
   font-size: 1.5rem;
   font-weight: 800;
@@ -176,7 +176,7 @@
 }
 
 .tabActiva .tabConteo {
-  background: rgba(42, 157, 143, 0.16);
+  background: rgba(0,174,190, 0.16);
   color: var(--gold);
 }
 
@@ -219,7 +219,7 @@
 .tabla th {
   text-align: left;
   padding: 0.75rem 1rem;
-  background: rgba(42, 157, 143, 0.05);
+  background: rgba(0,174,190, 0.05);
   color: var(--gold);
   font-weight: 700;
   text-transform: uppercase;
@@ -266,7 +266,7 @@
 
 .badgeNeutro   { background: rgba(127, 140, 141, 0.16); color: var(--text-muted); }
 .badgeAzul     { background: rgba(52, 152, 219, 0.14);  color: #3498db; }
-.badgeTeal     { background: rgba(42, 157, 143, 0.14);  color: var(--gold); }
+.badgeTeal     { background: rgba(0,174,190, 0.14);  color: var(--gold); }
 .badgeVerde    { background: rgba(46, 204, 113, 0.14);  color: #2aa35a; }
 .badgeAmbar    { background: rgba(243, 156, 18, 0.16);  color: #d68910; }
 .badgeRojo     { background: rgba(231, 76, 60, 0.14);   color: var(--danger); }
@@ -387,7 +387,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(42, 157, 143, 0.12);
+  background: rgba(0,174,190, 0.12);
   color: var(--gold);
   flex-shrink: 0;
 }

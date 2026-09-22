@@ -130,12 +130,12 @@ export default function DashboardPage() {
       detalle: 'Padrón completo de clientes activos · no depende del período',
     },
     {
-      tipo: 'mascotas', Icono: PawPrint, color: '#2a9d8f', fondo: 'rgba(42,157,143,0.12)',
+      tipo: 'mascotas', Icono: PawPrint, color: '#00aebe', fondo: 'rgba(0,174,190,0.12)',
       etiqueta: 'Total Mascotas', valor: conteo(kpis.totalMascotas), sub: 'mascotas activas',
       detalle: 'Padrón completo de mascotas activas · no depende del período',
     },
     {
-      tipo: 'ingresos', Icono: TrendingUp, color: 'var(--gold)', fondo: 'rgba(42,157,143,0.15)',
+      tipo: 'ingresos', Icono: TrendingUp, color: 'var(--gold)', fondo: 'rgba(0,174,190,0.15)',
       etiqueta: 'Ingresos del período', valor: monto(kpis.ingresosPeriodo), sub: 'Ventas POS + citas pagadas',
       detalle: `Ventas POS y citas pagadas · ${etiquetaPeriodo}`, variante: styles.kpiMain,
     },

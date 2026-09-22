@@ -40,7 +40,7 @@
   color: #0f0d0b;
   font-weight: 700;
   border-radius: var(--r);
-  box-shadow: 0 4px 12px rgba(42, 157, 143, 0.3);
+  box-shadow: 0 4px 12px rgba(0,174,190, 0.3);
   white-space: nowrap;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .resultadoItem:hover {
-  background: rgba(42, 157, 143, 0.12);
+  background: rgba(0,174,190, 0.12);
 }
 
 .resultadoAvatar {
@@ -324,7 +324,7 @@
 
 .editBtn {
   color: var(--gold);
-  background: rgba(42, 157, 143, 0.1);
+  background: rgba(0,174,190, 0.1);
 }
 
 .editBtn:hover {
@@ -355,7 +355,7 @@
 }
 
 .seccion {
-  background: rgba(42, 157, 143, 0.05);
+  background: rgba(0,174,190, 0.05);
   border: 1px solid var(--border);
   border-radius: var(--r);
   padding: 0.75rem 1rem;

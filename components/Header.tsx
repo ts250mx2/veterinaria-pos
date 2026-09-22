@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Sun, Moon, LogOut, User, PawPrint } from 'lucide-react';
+import Image from 'next/image';
+import { Sun, Moon, LogOut, User } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
 import styles from './Header.module.css';
 import { useEffect, useState } from 'react';
@@ -36,8 +37,7 @@ export default function Header() {
 
   const isAdmin = user?.IdPuesto === 1;
   const roleName = user?.IdPuesto ? PUESTOS[user.IdPuesto] || 'Usuario' : 'Usuario';
-  const appTitle = config?.AppTitle || 'Veterinaria POS';
-  const logoSrc  = config?.LogoPath || '/logo.png';
+  const appTitle = config?.AppTitle || 'MascotaLoca.com · Veterinaria POS';
 
   return (
     <header className={`${styles.header} glass`}>
@@ -47,7 +47,7 @@ export default function Header() {
           <img src={config.LogoPath} alt={appTitle} className={styles.logo} />
         ) : (
           <div className={styles.iconWrap}>
-            <PawPrint size={20} color="var(--gold)" />
+            <Image src="/brand/mascotaloca-icon.png" width={36} height={36} alt="" />
           </div>
         )}
         <span className={styles.brandName}>{appTitle}</span>

@@ -61,7 +61,7 @@
   background: linear-gradient(135deg, var(--gold), var(--gold-deep));
   color: #0f0d0b !important;
   border-color: transparent !important;
-  box-shadow: 0 3px 12px rgba(42,157,143,0.35);
+  box-shadow: 0 3px 12px rgba(0,174,190,0.35);
 }
 
 .sessionWarning {
@@ -154,7 +154,7 @@
   transition: var(--ease);
 }
 .petOption:last-child { border-bottom: none; }
-.petOption:hover { background: rgba(42,157,143,0.1); }
+.petOption:hover { background: rgba(0,174,190,0.1); }
 .petOption small {
   font-size: 0.72rem;
   font-weight: 400;
@@ -206,8 +206,8 @@
   padding: 0.45rem 0.65rem;
   font-size: 0.78rem;
   color: var(--gold);
-  background: rgba(42,157,143,0.08);
-  border: 1px solid rgba(42,157,143,0.25);
+  background: rgba(0,174,190,0.08);
+  border: 1px solid rgba(0,174,190,0.25);
   border-radius: var(--r);
 }
 
@@ -261,7 +261,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  background: linear-gradient(135deg, rgba(42,157,143,0.12), rgba(42,157,143,0.06));
+  background: linear-gradient(135deg, rgba(0,174,190,0.12), rgba(0,174,190,0.06));
   border-bottom: 1px solid var(--border);
 }
 .payTotal span { font-size: 0.9rem; color: var(--text-muted); }
@@ -332,7 +332,7 @@
   transition: var(--ease);
 }
 .clientOption:last-child { border-bottom: none; }
-.clientOption:hover { background: rgba(42,157,143,0.1); }
+.clientOption:hover { background: rgba(0,174,190,0.1); }
 .clientOptionName { font-size: 0.85rem; font-weight: 600; }
 .clientOptionSub  { font-size: 0.72rem; color: var(--text-muted); }
 .clientSelected {
@@ -340,7 +340,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 0.85rem;
-  background: rgba(42,157,143,0.12);
+  background: rgba(0,174,190,0.12);
   border: 1.5px solid var(--gold);
   border-radius: var(--r);
   font-size: 0.875rem;
@@ -406,7 +406,7 @@
 }
 .priceOptions button:hover {
   border-color: var(--gold);
-  background: rgba(42,157,143,0.1);
+  background: rgba(0,174,190,0.1);
   color: var(--gold);
 }
 .priceOptions button span { font-size: 0.9rem; color: var(--text-muted); }
@@ -425,7 +425,7 @@
 .confirmBtn {
   background: linear-gradient(135deg, var(--gold), var(--gold-deep));
   color: #0f0d0b;
-  box-shadow: 0 4px 14px rgba(42,157,143,0.3);
+  box-shadow: 0 4px 14px rgba(0,174,190,0.3);
 }
 
 .modalSubtitle { color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0 1rem; }
@@ -463,7 +463,7 @@
 .extraImg   { width: 52px; height: 52px; border-radius: var(--r-sm); object-fit: cover; }
 .extraInitial {
   width: 52px; height: 52px; border-radius: var(--r-sm);
-  background: rgba(42,157,143,0.15);
+  background: rgba(0,174,190,0.15);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.4rem; font-weight: 800; color: var(--gold);
 }
@@ -472,8 +472,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(42,157,143,0.12);
-  border: 1px solid rgba(42,157,143,0.3);
+  background: rgba(0,174,190,0.12);
+  border: 1px solid rgba(0,174,190,0.3);
   border-radius: 99px;
   padding: 2px 8px;
   font-size: 0.72rem;

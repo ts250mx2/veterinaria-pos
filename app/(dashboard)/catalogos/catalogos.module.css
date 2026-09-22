@@ -38,7 +38,7 @@
   color: #0f0d0b;
   font-weight: 700;
   border-radius: var(--r);
-  box-shadow: 0 4px 12px rgba(42,157,143,0.3);
+  box-shadow: 0 4px 12px rgba(0,174,190,0.3);
 }
 
 /* ── Tabs ── */
@@ -63,7 +63,7 @@
 
 .tab:hover {
   color: var(--gold);
-  background: rgba(42,157,143,0.08);
+  background: rgba(0,174,190,0.08);
 }
 
 .tabActive,
@@ -71,7 +71,7 @@
   background: linear-gradient(135deg, var(--gold), var(--gold-deep));
   color: #0f0d0b;
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(42,157,143,0.3);
+  box-shadow: 0 4px 12px rgba(0,174,190,0.3);
 }
 
 /* ── Tabla ── */
@@ -90,7 +90,7 @@
 .table th {
   text-align: left;
   padding: 1rem;
-  background: rgba(42,157,143,0.05);
+  background: rgba(0,174,190,0.05);
   color: var(--gold);
   font-weight: 700;
   text-transform: uppercase;
@@ -134,7 +134,7 @@
 
 .editBtn {
   color: var(--gold);
-  background: rgba(42,157,143,0.1);
+  background: rgba(0,174,190,0.1);
 }
 
 .editBtn:hover {

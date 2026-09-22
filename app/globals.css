@@ -7,14 +7,14 @@
    es el color primario de la clínica: teal veterinario. */
 :root {
   /* Teal palette */
-  --gold:         #2a9d8f;
-  --gold-deep:    #1f7a70;
-  --gold-light:   #6fc7ba;
-  --gold-glow:    rgba(42, 157, 143, 0.26);
+  --gold:         #00aebe;
+  --gold-deep:    #007e8d;
+  --gold-light:   #58dbe1;
+  --gold-glow:    rgba(0, 174, 190, 0.24);
 
   /* Red accent */
-  --red-accent:   #c0392b;
-  --red-deep:     #a93226;
+  --red-accent:   #ff543d;
+  --red-deep:     #e23d2a;
 
   /* Primary = Teal */
   --primary:        var(--gold);
@@ -26,23 +26,23 @@
   --secondary-hover:#6c7a7d;
 
   /* Accent */
-  --accent:     var(--gold-light);
+  --accent:     #ff543d;
 
-  --danger:     #e74c3c;
-  --danger-hover:#c0392b;
+  --danger:     #ff543d;
+  --danger-hover:#e23d2a;
 
   /* Light mode backgrounds */
-  --bg:         #eef5f3;
+  --bg:         #f1f8f9;
   --surface:    #ffffff;
-  --surface-2:  #e1edea;
-  --border:     rgba(42, 157, 143, 0.22);
+  --surface-2:  #e4f5f6;
+  --border:     rgba(0, 126, 141, 0.22);
 
-  --text:       #10201d;
-  --text-muted: #5c6f6b;
+  --text:       #031c43;
+  --text-muted: #5f7288;
 
   --glass-bg:   rgba(255, 255, 255, 0.88);
-  --shadow:     0 4px 20px rgba(42, 157, 143, 0.14);
-  --shadow-lg:  0 12px 36px rgba(42, 157, 143, 0.20);
+  --shadow:     0 4px 20px rgba(0, 72, 91, 0.12);
+  --shadow-lg:  0 12px 36px rgba(0, 72, 91, 0.18);
 
   --r-sm: 0.5rem;
   --r:    0.75rem;
@@ -56,13 +56,13 @@
 
 /* ─── DARK MODE (opcional; el default es el tema claro) ─── */
 [data-theme='dark'] {
-  --bg:         #0b1513;
-  --surface:    #12201d;
-  --surface-2:  #1a2b27;
-  --border:     rgba(42, 157, 143, 0.20);
+  --bg:         #00132f;
+  --surface:    #061f43;
+  --surface-2:  #0b2b50;
+  --border:     rgba(0, 194, 207, 0.24);
 
-  --text:       #e6f2ef;
-  --text-muted: #7fa39b;
+  --text:       #eefcfd;
+  --text-muted: #91b7c4;
 
   --glass-bg:   rgba(10, 20, 18, 0.85);
   --shadow:     0 4px 24px rgba(0,0,0,0.55);

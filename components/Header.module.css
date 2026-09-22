@@ -24,21 +24,24 @@
 }
 
 .iconWrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  border: 1.5px solid var(--gold);
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border-radius: 14px 14px 14px 5px;
+  background: #fff;
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 10px rgba(42,157,143,0.2);
+  box-shadow: 0 5px 14px rgba(0, 70, 91, 0.15);
 }
+
+.iconWrap img { width: 100%; height: 100%; object-fit: contain; }
 
 .brandName {
   font-size: 1.1rem;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  background: linear-gradient(100deg, var(--gold) 0 46%, var(--red-accent) 56% 72%, var(--text) 82%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
